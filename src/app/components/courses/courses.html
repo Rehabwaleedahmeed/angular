@@ -1,0 +1,56 @@
+<div class="text-center mb-3">
+  <select [(ngModel)]="selectedCategory" class="form-select w-25 mx-auto fw-bold">
+    <option value="All"> All Courses</option>
+    <option value="Programming">Programming</option>
+    <option value="Design"> Design</option>
+    <option value="Marketing">Marketing</option>
+    <option value="Business">Business</option>
+  </select>
+</div>
+
+<div class="d-flex flex-wrap justify-content-center gap-4">
+
+  @for (course of filteredCourses; track course.id) {
+
+    <div class="card course-card shadow-lg border-0"
+         [ngClass]="{'text-danger': course.seats === 0}"
+         [ngStyle]="{
+           'background-color': course.seats === 0 ? '#ffe5e5' :
+                               course.seats <= 2 ? '#fff3cd' : 'white'
+         }">
+
+      <img [src]="course.image" class="card-img-top course-img">
+
+      <div class="card-body text-center">
+
+        <span class="badge bg-secondary mb-2">
+          {{ course.category }}
+        </span>
+
+        <h5 class="card-title fw-bold">{{ course.title }}</h5>
+
+        <p class="text-muted mb-1">Instructor: {{ course.instructor }}</p>
+        <p class="fw-semibold">Price: {{ course.price }}$</p>
+
+        <p>Seats: {{ course.seats }}</p>
+
+        @if (course.seats === 0) {
+          <p class="text-danger fw-bold">Course Full</p>
+        }
+
+        @if (course.seats > 0 && course.seats <= 2) {
+          <p class="text-warning fw-bold">⚠ Almost Full</p>
+        }
+
+        <button class="btn btn-primary w-100 mt-2"
+                (click)="register(course)"
+                [disabled]="course.seats === 0">
+          Register
+        </button>
+
+      </div>
+    </div>
+
+  }
+
+</div>
